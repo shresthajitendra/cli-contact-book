@@ -1,0 +1,19 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*\$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local data / environment files
+.env
+contacts.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
