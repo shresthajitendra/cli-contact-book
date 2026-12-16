@@ -1,37 +1,23 @@
-# CLI Contact Book
+# 📇 Contact Management System (CLI)
 
-A modular Python 3 command-line contact book for adding, viewing, searching, and deleting contacts directly in the terminal.
+A clean, modular command-line **Contact Management System** written in Python. Built with zero external dependencies, it manages contacts in memory as a list of dictionaries (`name`, `phone`, `email`) with input validation and safe deletion rules.
 
-## Features
+---
 
-- **Add Contacts:** Store a contact's name, phone number, and email address.
-- **View All Contacts:** Display all saved contacts in a clean, readable list.
-- **Search Contacts:** Look up contacts by name or phone number (case-insensitive).
-- **Delete Contacts:** Remove an existing contact by name.
-- **Input Validation:** Handles empty inputs and invalid menu choices gracefully.
+## ✨ Features
 
-## Tech Stack
+- **Add Contacts:** Captures `name`, `phone`, and `email` with empty-name validation.
+- **View All Contacts:** Displays every stored contact in a clean, numbered list via a shared `print_contact` formatter.
+- **Smart Search:** Performs case-insensitive partial matching across both names and phone numbers, returning all matching entries.
+- **Safe Deletion:** Requires a case-insensitive **exact match** on name or phone number to prevent accidental deletions.
+- **Defensive Menu Loop:** Validates menu choices (`1`–`5`) in a single check and encapsulates state inside `main()` with an `if __name__ == "__main__":` entry guard.
 
-- **Language:** Python 3 (Standard Library)
+---
 
-## Getting Started
-
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/cli-contact-book.git
-   cd cli-contact-book
-   ```
-
-2. **Run the application:**
-   ```bash
-   python main.py
-   ```
-
-## Project Structure
+## 📁 Project Structure
 
 ```text
-cli-contact-book/
-├── main.py         # Main CLI loop and contact management functions
-├── .gitignore      # Ignored cache, virtual environment, and local data files
-└── README.md       # Project overview and usage instructions
-```
+contact-book/
+├── main.py          # Core CLI loop, CRUD operations, and display helper
+├── README.md        # Project documentation
+└── .gitignore       # Ignores Python cache, virtual environments, and editor files
