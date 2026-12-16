@@ -25,3 +25,23 @@ def view_contacts(contacts):
         print(f"   Email: {contact['email']}")
         print()
 
+def search_contact(contacts):
+    query = input("Enter search name or phone: ").strip().lower()
+    if not query:
+        print("Search query cannot be empty.")
+        return
+    matches = []
+    for contact in contacts:
+        if query in contact['name'].lower() or query in contact['phone'].lower():
+            matches.append(contact)
+    if not matches:
+        print("No matching contacts found.")
+        return
+    print("Matching Contacts:")
+    for index , contact in enumerate(matches, start=1):
+        print(f"{index}. Name: {contact['name']}")
+        print(f"   Phone: {contact['phone']}")
+        print(f"   Email: {contact['email']}")
+        print()
+
+
