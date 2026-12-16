@@ -59,3 +59,32 @@ def delete_contact(contacts):
             print(f"Contact {name} deleted successfully.")
             return
     print("No matching contact found to delete.")
+
+def main():
+    while True:
+        print("\nContact Management System")
+        print("1. Add Contact")
+        print("2. View Contacts")
+        print("3. Search Contact")
+        print("4. Delete Contact")
+        print("5. Exit")
+        choice = input("Enter your choice (1-5): ").strip()
+       
+        if not choice.isdigit() or int(choice) not in range(1, 6):
+            print("Invalid input. Please enter a number between 1 and 5.")
+            continue
+        
+        if choice == '1':
+            add_contact(contacts)
+        elif choice == '2':
+            view_contacts(contacts)
+        elif choice == '3':
+            search_contact(contacts)
+        elif choice == '4':
+            delete_contact(contacts)
+        elif choice == '5':
+            print("Exiting the program.")
+            break
+
+if __name__ == "__main__":
+    main()
