@@ -48,12 +48,12 @@ def delete_contact(contacts):
     if not contacts:
         print("No contacts available to delete.")
         return
-    query = input("Enter name or phone of contact to delete: ").strip().lower()
+    query = input("Enter name or phone of contact to delete(exact matching name or phone is expected): ").strip().lower()
     if not query:
         print("Delete query cannot be empty.")
         return
     for index, contact in enumerate(contacts):
-        if query in contact['name'].lower() or query in contact['phone'].lower():
+        if query == contact['name'].lower() or query == contact['phone'].lower():
             name = contact['name']
             del contacts[index]
             print(f"Contact {name} deleted successfully.")
