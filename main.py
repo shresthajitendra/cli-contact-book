@@ -44,4 +44,18 @@ def search_contact(contacts):
         print(f"   Email: {contact['email']}")
         print()
 
-
+def delete_contact(contacts):
+    if not contacts:
+        print("No contacts available to delete.")
+        return
+    query = input("Enter name or phone of contact to delete: ").strip().lower()
+    if not query:
+        print("Delete query cannot be empty.")
+        return
+    for index, contact in enumerate(contacts):
+        if query in contact['name'].lower() or query in contact['phone'].lower():
+            name = contact['name']
+            del contacts[index]
+            print(f"Contact {name} deleted successfully.")
+            return
+    print("No matching contact found to delete.")
