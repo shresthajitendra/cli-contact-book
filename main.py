@@ -1,4 +1,3 @@
-contacts = []
 def add_contact(contacts):
     name = input("Enter contact name: ").strip()
     if not name:
@@ -14,16 +13,20 @@ def add_contact(contacts):
     contacts.append(contact)
     print(f"Contact {name} added successfully.")
 
+def print_contact(contact, index=None):
+    prefix = f"{index}. " if index is not None else ""
+    print(f"{prefix}Name: {contact['name']}")
+    print(f"   Phone: {contact['phone']}")
+    print(f"   Email: {contact['email']}")
+    print()
+
 def view_contacts(contacts):
     if not contacts:
         print("No contacts available.")
         return
     print("Contacts List:")
     for index,contact in enumerate(contacts, start=1):
-        print(f"{index}. Name: {contact['name']}")
-        print(f"   Phone: {contact['phone']}")
-        print(f"   Email: {contact['email']}")
-        print()
+        print_contact(contact, index)
 
 def search_contact(contacts):
     query = input("Enter search name or phone: ").strip().lower()
@@ -39,10 +42,7 @@ def search_contact(contacts):
         return
     print("Matching Contacts:")
     for index , contact in enumerate(matches, start=1):
-        print(f"{index}. Name: {contact['name']}")
-        print(f"   Phone: {contact['phone']}")
-        print(f"   Email: {contact['email']}")
-        print()
+        print_contact(contact, index)
 
 def delete_contact(contacts):
     if not contacts:
@@ -61,6 +61,7 @@ def delete_contact(contacts):
     print("No matching contact found to delete.")
 
 def main():
+    contacts = []
     while True:
         print("\nContact Management System")
         print("1. Add Contact")
